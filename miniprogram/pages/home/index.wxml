@@ -1,0 +1,66 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-art hero-art-one"></view>
+    <view class="hero-art hero-art-two"></view>
+    <view class="hero-title">发现问题，随手报</view>
+    <view class="hero-meta">记录街面问题，跟进处理进度</view>
+    <button class="button hero-action" bindtap="report">立即上报　›</button>
+  </view>
+
+  <view class="quick-grid">
+    <button class="quick card" bindtap="volunteer">
+      <view class="quick-symbol quick-green">志</view>
+      <view class="quick-text">
+        <view class="quick-title">{{me && me.role === 'VOLUNTEER' ? '志愿者档案' : '志愿者登记'}}</view>
+        <view class="quick-meta">{{me && me.role === 'VOLUNTEER' ? '编号与审核状态' : '实名登记后参加活动'}}</view>
+      </view>
+      <view class="quick-arrow">›</view>
+    </button>
+    <button class="quick card" bindtap="history">
+      <view class="quick-symbol quick-gold">报</view>
+      <view class="quick-text">
+        <view class="quick-title">我的上报</view>
+        <view class="quick-meta">查看受理进度</view>
+      </view>
+      <view class="quick-arrow">›</view>
+    </button>
+  </view>
+
+  <view class="error" wx:if="{{error}}">{{error}} <text class="link" bindtap="load">重试</text></view>
+  <view class="empty" wx:if="{{loading && !notice && !activity}}">正在载入街道动态</view>
+
+  <view class="section" wx:if="{{notice}}">
+    <view class="section-head">
+      <text class="section-title">街道通知</text>
+      <text class="link" bindtap="content" data-kind="notices">全部通知 ›</text>
+    </view>
+    <view class="card notice" bindtap="content" data-kind="notices" data-id="{{notice.id}}">
+      <view class="bullet"></view><view class="notice-title">{{notice.title}}</view><text class="muted small">{{notice.dateLabel}}</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-title">志愿活动</text>
+      <text class="link" bindtap="activityList">查看活动 ›</text>
+    </view>
+    <view class="card" wx:if="{{activity}}" bindtap="activityDetail" data-id="{{activity.id}}">
+      <view class="row"><text class="chip">{{activity.categoryLabel}}</text><text class="detail">{{activity.stateLabel}}</text></view>
+      <view class="headline feature-title">{{activity.title}}</view>
+      <view class="detail">{{activity.timeLabel}}</view>
+      <view class="detail">{{activity.address}}</view>
+    </view>
+    <view class="card empty" wx:elif="{{!loading && !error}}">开放报名的活动将在这里展示</view>
+  </view>
+
+  <view class="section" wx:if="{{articles.length}}">
+    <view class="section-head">
+      <text class="section-title">志愿风采</text>
+      <text class="link" bindtap="content" data-kind="articles">查看全部 ›</text>
+    </view>
+    <view class="card story" wx:for="{{articles}}" wx:key="id" bindtap="content" data-kind="articles" data-id="{{item.id}}">
+      <image wx:if="{{item.coverUrl}}" class="story-cover" src="{{item.coverUrl}}" mode="aspectFill" />
+      <view class="story-text"><view class="headline">{{item.title}}</view><view class="detail">{{item.dateLabel}}</view></view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,18 @@
+.hero-art { position: absolute; border: 2rpx solid rgba(222, 247, 225, .25); border-radius: 50%; }
+.hero-art-one { width: 420rpx; height: 420rpx; top: -160rpx; right: -150rpx; }
+.hero-art-two { width: 300rpx; height: 300rpx; right: -60rpx; bottom: -145rpx; background: rgba(220, 238, 196, .12); }
+.quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14rpx; margin-top: 18rpx; }
+.quick.card { display: flex; gap: 14rpx; align-items: center; box-sizing: border-box; width: 100%; min-width: 0; overflow: hidden; min-height: 120rpx; margin: 0; padding: 18rpx; text-align: left; font-size: 26rpx; line-height: 1.3; border-radius: 22rpx; }
+.quick-symbol { display: flex; align-items: center; justify-content: center; width: 56rpx; height: 56rpx; border-radius: 16rpx; flex-shrink: 0; font-size: 26rpx; font-weight: 700; }
+.quick-green { color: #17563e; background: #e5f1e9; }
+.quick-gold { color: #76591e; background: #f7efda; }
+.quick-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6rpx; }
+.quick-title { font-size: 27rpx; font-weight: 650; color: #172923; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quick-meta { font-size: 22rpx; font-weight: 400; color: #74877c; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quick-arrow { color: #61766a; flex-shrink: 0; }
+.notice { display: flex; align-items: center; gap: 15rpx; }
+.notice-title { flex: 1; font-weight: 650; }
+.feature-title { margin-top: 16rpx; }
+.story { display: flex; align-items: center; gap: 22rpx; }
+.story-cover { width: 138rpx; height: 104rpx; border-radius: 14rpx; flex-shrink: 0; background: #e3eee6; }
+.story-text { flex: 1; }

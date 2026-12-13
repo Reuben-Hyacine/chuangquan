@@ -1,0 +1,36 @@
+server:
+  port: ${PORT:8080}
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  error:
+    include-message: never
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:chuangquan;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+  jackson:
+    time-zone: Asia/Shanghai
+app:
+  scope: ${APP_API_SCOPE:all}
+  auth:
+    mode: ${APP_AUTH_MODE:local}
+    trial-demo-phone: ${APP_TRIAL_DEMO_PHONE:false}
+    secret: ${APP_SESSION_SECRET:local-demo-session-secret-chuangquan}
+    phone-secret: ${APP_PHONE_SECRET:local-demo-phone-secret-chuangquan}
+  cors-origins: ${APP_CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  face:
+    enabled: ${APP_FACE_ENABLED:false}
+  admin:
+    username: ${APP_ADMIN_USERNAME:admin}
+    password: ${APP_ADMIN_PASSWORD:}
+  wechat:
+    app-id: ${WECHAT_APP_ID:}
+    app-secret: ${WECHAT_APP_SECRET:}

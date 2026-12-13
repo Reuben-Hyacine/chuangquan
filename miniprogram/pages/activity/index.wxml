@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="card empty" wx:if="{{loading && !activity}}">正在载入活动详情</view>
+  <view class="error" wx:if="{{error}}">{{error}} <text class="link" wx:if="{{!activity}}" bindtap="load">重试</text></view>
+  <block wx:if="{{activity}}">
+    <view class="hero">
+      <view class="hero-kicker">{{activity.categoryLabel}} · {{activity.stateLabel}}</view>
+      <view class="hero-title">{{activity.title}}</view>
+      <view class="hero-meta">{{activity.address}}</view>
+    </view>
+    <view class="section card">
+      <view class="row"><text>活动时间</text><text class="muted small">{{activity.timeLabel}}</text></view>
+      <view class="row"><text>报名人数</text><text class="muted">{{activity.enrolledCount}} / {{activity.quota}}</text></view>
+      <view class="row"><text>打卡范围</text><text class="muted">{{activity.radiusM}} 米</text></view>
+      <view class="row" wx:if="{{dev}}"><text>体验坐标</text><text class="muted small">{{activity.lat}}，{{activity.lng}}</text></view>
+      <view class="divider" wx:if="{{activity.description}}"></view>
+      <view class="text-wrap" wx:if="{{activity.description}}">{{activity.description}}</view>
+    </view>
+    <view class="section card" wx:if="{{activity.checkedOut}}">
+      <view class="section-title">服务记录</view>
+      <view class="row"><text>本次累计服务</text><text class="chip">{{minutes}} 分钟</text></view>
+      <view class="detail">服务积分可在积分页查看。</view>
+    </view>
+    <block wx:elif="{{activity.status === 'PUBLISHED'}}">
+      <view class="section card" wx:if="{{activity.enrolled}}">
+        <view class="section-title">{{activity.checkedIn ? '服务签退' : '服务签到'}}</view>
+        <view class="detail">在活动范围内定位并拍摄现场照片。</view>
+        <view class="button-stack">
+          <button class="button secondary" bindtap="locate" loading="{{locating}}" disabled="{{busy || locating}}">{{coords ? '已获取位置 · 更新' : '获取当前位置'}}</button>
+          <button class="button secondary" bindtap="capture" loading="{{preparingPhoto}}" disabled="{{busy || preparingPhoto}}">{{photo ? '重拍现场照片' : '拍摄现场照片'}}</button>
+        </view>
+        <view class="media-grid" wx:if="{{photo}}"><image class="photo" src="{{photo.path}}" mode="aspectFill" bindtap="preview" /></view>
+        <view class="button-stack">
+          <button class="button primary" bindtap="check" loading="{{busy}}" disabled="{{busy || preparingPhoto}}">{{activity.checkedIn ? '确认签退' : '确认签到'}}</button>
+        </view>
+      </view>
+      <view class="button-stack" wx:elif="{{me && me.role === 'VOLUNTEER' && activity.enrolledCount < activity.quota}}">
+        <button class="button primary" bindtap="enroll" loading="{{busy}}" disabled="{{busy}}">报名参加</button>
+      </view>
+      <view class="section card" wx:elif="{{me && me.role === 'VOLUNTEER'}}">报名名额已满</view>
+      <view class="button-stack" wx:else>
+        <button class="button primary" bindtap="apply">完成志愿者登记</button>
+      </view>
+    </block>
+  </block>
+</view>

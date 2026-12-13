@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2019",
+    "module": "ES2020",
+    "moduleResolution": "node",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "lib": ["ES2019"],
+    "types": [],
+    "typeRoots": []
+  },
+  "include": ["../miniprogram/**/*.ts", "../miniprogram/types/wechat.d.ts", "../miniprogram/wechat.d.ts"]
+}

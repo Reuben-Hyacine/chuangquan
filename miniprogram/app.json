@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/report/index",
+    "pages/reports/index",
+    "pages/activities/index",
+    "pages/activity/index",
+    "pages/rewards/index",
+    "pages/profile/index",
+    "pages/volunteer/index",
+    "pages/content/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "创全志愿服务",
+    "navigationBarBackgroundColor": "#f4f7f4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f7f4"
+  },
+  "tabBar": {
+    "color": "#607169",
+    "selectedColor": "#17634e",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "首页", "iconPath": "assets/tabbar/home.png", "selectedIconPath": "assets/tabbar/home-active.png" },
+      { "pagePath": "pages/activities/index", "text": "活动", "iconPath": "assets/tabbar/activities.png", "selectedIconPath": "assets/tabbar/activities-active.png" },
+      { "pagePath": "pages/rewards/index", "text": "积分", "iconPath": "assets/tabbar/rewards.png", "selectedIconPath": "assets/tabbar/rewards-active.png" },
+      { "pagePath": "pages/profile/index", "text": "我的", "iconPath": "assets/tabbar/profile.png", "selectedIconPath": "assets/tabbar/profile-active.png" }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": { "desc": "获取问题位置，并校验志愿服务打卡地点" }
+  },
+  "requiredPrivateInfos": ["getLocation"],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,50 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-kicker">当前可用积分</view>
+    <view class="hero-title">{{available}}</view>
+    <view class="hero-meta">积分总额 {{balance}}</view>
+  </view>
+  <view class="section tabs">
+    <view class="tab {{tab === 'catalog' ? 'tab-active' : ''}}" data-tab="catalog" bindtap="select">兑换礼品</view>
+    <view class="tab {{tab === 'ledger' ? 'tab-active' : ''}}" data-tab="ledger" bindtap="select">积分明细</view>
+    <view class="tab {{tab === 'orders' ? 'tab-active' : ''}}" data-tab="orders" bindtap="select">我的兑换</view>
+  </view>
+  <view class="error" wx:if="{{error}}">{{error}} <text class="link" bindtap="load">刷新</text></view>
+  <view class="card empty" wx:if="{{loading}}">正在载入积分与兑换记录</view>
+  <block wx:elif="{{tab === 'catalog'}}">
+    <view class="card empty" wx:if="{{!error && !rewards.length}}">可兑换礼品将在这里展示</view>
+    <view class="card" wx:for="{{rewards}}" wx:key="id">
+      <view class="row"><text class="chip">{{item.typeLabel}}</text><text class="reward-cost">{{item.points}} 积分</text></view>
+      <view class="headline reward-title">{{item.name}}</view>
+      <view class="detail text-wrap" wx:if="{{item.description}}">{{item.description}}</view>
+      <view class="detail">可兑换 {{item.available}} 份 · 每人 {{item.perUserLimit}} 份</view>
+      <view class="detail" wx:if="{{item.validLabel}}">{{item.validLabel}}</view>
+      <view class="button-stack">
+        <button wx:if="{{me && me.role !== 'VOLUNTEER'}}" class="button secondary" bindtap="apply">完成志愿者登记</button>
+        <button wx:else class="button primary" bindtap="confirm" data-id="{{item.id}}" loading="{{activeReward == item.id}}" disabled="{{activeReward || item.available < 1 || available < item.points}}">
+          {{item.available < 1 ? '已兑完' : available < item.points ? '待积累积分' : '兑换礼品'}}
+        </button>
+      </view>
+    </view>
+  </block>
+  <block wx:elif="{{tab === 'ledger'}}">
+    <view class="card empty" wx:if="{{!error && !entries.length}}">完成服务后可查看积分明细</view>
+    <view class="card" wx:for="{{entries}}" wx:key="id">
+      <view class="row">
+        <view><view>{{item.rule}}</view><view class="detail">{{item.dateLabel}}</view></view>
+        <text class="reward-cost">{{item.value}}</text>
+      </view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="card empty" wx:if="{{!error && !orders.length}}">兑换后可在这里查看核销码</view>
+    <view class="card" wx:for="{{orders}}" wx:key="id">
+      <view class="row"><view class="headline">{{item.rewardName}}</view><text class="chip">{{item.statusLabel}}</text></view>
+      <view class="detail">{{item.dateLabel}} · {{item.points}} 积分</view>
+      <view class="order-code" wx:if="{{item.status === 'PENDING' && item.redeemCode}}">
+        <view><view class="small">出示核销码</view><view class="code-value">{{item.redeemCode}}</view></view>
+        <text class="link" bindtap="copy" data-code="{{item.redeemCode}}">复制</text>
+      </view>
+    </view>
+  </block>
+</view>

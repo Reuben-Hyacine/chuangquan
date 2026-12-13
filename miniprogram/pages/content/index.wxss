@@ -1,0 +1,3 @@
+.article-title { line-height: 1.35; }
+.article-cover { width: 100%; margin-bottom: 18rpx; border-radius: 24rpx; }
+.article-content { line-height: 1.8; }

@@ -1,0 +1,4 @@
+.locator { margin-top: 12rpx; }
+.locator .detail { display: block; margin-left: 4rpx; }
+.success { text-align: center; margin-top: 40rpx; }
+.success-mark { width: 80rpx; height: 80rpx; line-height: 80rpx; border-radius: 50%; margin: 0 auto 22rpx; color: #17634e; background: #e5f1e9; font-size: 42rpx; }

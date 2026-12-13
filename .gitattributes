@@ -1,0 +1,19 @@
+# 统一换行符，避免 Windows 开发者与 CI 之间产生无意义 diff
+* text=auto eol=lf
+
+# Windows 批处理必须是 CRLF，否则 cmd.exe 解析异常
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# 二进制
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.docx binary
+*.jar binary
+*.mv.db binary
+
+# 语言统计
+docs/**/*.md linguist-documentation

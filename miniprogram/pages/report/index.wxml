@@ -1,0 +1,63 @@
+<view class="page">
+  <view class="card success" wx:if="{{submitted}}">
+    <view class="success-mark">✓</view>
+    <view class="headline">上报已提交</view>
+    <view class="label">工单编号 {{reportNumber}}</view>
+    <view class="detail">处理进度会更新在我的上报中。</view>
+    <view class="button-stack">
+      <button class="button primary" bindtap="history">查看我的上报</button>
+      <button class="button secondary" bindtap="home">返回首页</button>
+    </view>
+  </view>
+  <block wx:else>
+    <view class="header">
+      <view class="title">问题上报</view>
+      <view class="subtitle">请提供现场照片和具体地点</view>
+    </view>
+    <view class="card">
+      <view class="field">
+        <text class="label">问题类别</text>
+        <picker range="{{categories}}" range-key="label" value="{{selected}}" bindchange="category" disabled="{{busy}}">
+          <view class="picker input">{{categories[selected].label}} <text>⌄</text></view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="label">问题描述</text>
+        <textarea class="textarea" placeholder-class="placeholder" maxlength="500" value="{{description}}" bindinput="description" disabled="{{busy}}" placeholder="填写现场情况，例如停车占用人行道" />
+      </view>
+      <view class="field">
+        <text class="label">具体地址</text>
+        <input class="input" placeholder-class="placeholder" maxlength="160" value="{{address}}" bindinput="address" disabled="{{busy}}" placeholder="填写道路、门牌或附近地标" />
+        <view class="locator">
+          <button class="button secondary" bindtap="useLocation" loading="{{locating}}" disabled="{{busy || locating}}">{{coords ? '更新当前位置' : '获取当前位置'}}</button>
+          <text wx:if="{{coords}}" class="detail">{{locationLabel}}</text>
+        </view>
+      </view>
+      <view class="field">
+        <view class="row"><text class="label">现场照片</text><text class="muted small">{{photos.length}} / 9</text></view>
+        <button wx:if="{{photos.length < 9}}" class="button secondary" bindtap="photos" loading="{{preparingPhotos}}" disabled="{{busy || preparingPhotos}}">拍摄或选择照片</button>
+        <view class="media-grid" wx:if="{{photos.length}}">
+          <view class="media-item" wx:for="{{photos}}" wx:key="path">
+            <image class="photo" src="{{item.path}}" mode="aspectFill" data-path="{{item.path}}" bindtap="preview" />
+            <view class="remove" data-index="{{index}}" bindtap="remove">移除</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="card" wx:if="{{me && !me.phoneBound}}">
+      <view class="label">{{me.phoneBindingMode === 'DEMO' ? '演示手机号' : '联系手机'}}</view>
+      <view class="detail">{{me.phoneBindingMode === 'DEMO' ? '请选择 19900000001 至 19900000099 范围内的演示号码。' : '供工作人员跟进本次上报'}}</view>
+      <view class="button-stack">
+        <block wx:if="{{me.phoneBindingMode === 'LOCAL' || me.phoneBindingMode === 'DEMO'}}">
+          <input class="input" placeholder-class="placeholder" type="number" maxlength="11" value="{{phone}}" bindinput="phone" placeholder="{{me.phoneBindingMode === 'DEMO' ? '输入演示手机号' : '输入测试手机号'}}" />
+          <button class="button secondary" bindtap="bindManualPhone" loading="{{binding}}" disabled="{{binding}}">{{me.phoneBindingMode === 'DEMO' ? '绑定演示手机号' : '绑定测试手机号'}}</button>
+        </block>
+        <button wx:else class="button secondary" open-type="getPhoneNumber" bindgetphonenumber="bindWechatPhone" loading="{{binding}}" disabled="{{binding}}">授权微信手机号</button>
+      </view>
+    </view>
+    <view class="error" wx:if="{{error}}">{{error}} <text class="link" wx:if="{{!me}}" bindtap="load">重新连接</text></view>
+    <view class="button-stack">
+      <button class="button primary" bindtap="submit" loading="{{busy}}" disabled="{{busy || preparingPhotos || !me}}">{{submitLabel}}</button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,9 @@
+.build
+.tmp
+.tools
+.git
+**/target
+**/node_modules
+**/*.log
+**/data
+**/dist/**/*.map

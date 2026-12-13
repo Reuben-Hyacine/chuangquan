@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="hero" bindtap="apply">
+    <view class="hero-top">
+      <view class="hero-avatar">
+        <image wx:if="{{member && member.avatarUrl}}" class="hero-avatar-img" src="{{member.avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="hero-avatar-img hero-avatar-initial">{{member ? member.initial : '创'}}</view>
+      </view>
+      <view class="hero-main">
+        <view class="hero-kicker">{{member ? (member.status === 'APPROVED' ? '志愿者 · ' + member.relation : '志愿者 · 待审核') : '个人中心'}}</view>
+        <view class="hero-title">{{member ? member.realName : (me.displayName || '我的创全')}}</view>
+        <view class="hero-meta" wx:if="{{volunteer.volunteerNo}}">志愿者编号 {{volunteer.volunteerNo}}</view>
+        <view class="hero-meta" wx:if="{{memberCount > 1}}">共 {{memberCount}} 名家庭成员 · 点此切换</view>
+      </view>
+    </view>
+  </view>
+  <view class="error" wx:if="{{error}}">{{error}} <text class="link" bindtap="load">重试</text></view>
+  <view class="section card">
+    <view class="row profile-link" bindtap="apply"><text>志愿者档案</text><text class="link">{{volunteerLabel}} ›</text></view>
+    <block wx:if="{{memberCount > 1}}">
+      <view class="divider"></view>
+      <view class="row profile-link" bindtap="apply"><text>切换家庭成员</text><text class="link">共 {{memberCount}} 人 ›</text></view>
+    </block>
+    <view class="divider"></view>
+    <view class="row profile-link" bindtap="reports"><text>我的上报</text><text class="link">查看 ›</text></view>
+    <view class="divider"></view>
+    <view class="row profile-link" bindtap="points"><text>积分与兑换</text><text class="link">查看 ›</text></view>
+  </view>
+  <view class="section">
+    <view class="section-head"><text class="section-title">服务记录</text><text class="chip">累计 {{totalMinutes}} 分钟</text></view>
+    <view class="card empty" wx:if="{{loading && !records.length}}">正在载入服务记录</view>
+    <view class="card empty" wx:if="{{!loading && !error && !records.length}}">签到和签退记录会显示在这里</view>
+    <view class="card" wx:for="{{records}}" wx:key="id">
+      <view class="row"><text>{{item.activityTitle}}</text><text class="chip">{{item.typeLabel}}</text></view>
+      <view class="detail">{{item.dateLabel}}<text wx:if="{{item.type === 'OUT'}}"> · 服务 {{item.minutes || 0}} 分钟</text></view>
+    </view>
+  </view>
+  <view class="section card" wx:if="{{dev}}">
+    <view class="section-title">本地体验身份</view>
+    <view class="tabs persona-tabs">
+      <view class="tab {{persona === 'resident' ? 'tab-active' : ''}}" bindtap="select" data-persona="resident">居民</view>
+      <view class="tab {{persona === 'volunteer' ? 'tab-active' : ''}}" bindtap="select" data-persona="volunteer">志愿者</view>
+    </view>
+  </view>
+</view>

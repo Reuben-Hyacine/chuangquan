@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="header">
+    <view class="title">志愿活动</view>
+    <view class="subtitle">查看活动安排、报名并记录服务时长</view>
+  </view>
+  <view class="tabs">
+    <view class="tab {{current === 'open' ? 'tab-active' : ''}}" data-tab="open" bindtap="select">活动安排</view>
+    <view class="tab {{current === 'joined' ? 'tab-active' : ''}}" data-tab="joined" bindtap="select">我的报名</view>
+  </view>
+  <view class="error" wx:if="{{error}}">{{error}} <text class="link" bindtap="load">重试</text></view>
+  <view class="card empty" wx:if="{{loading && !visible.length}}">正在载入活动</view>
+  <view class="card empty" wx:if="{{!loading && !error && !visible.length}}">{{current === 'open' ? '开放报名的活动将在这里展示' : '报名后的活动会显示在这里'}}</view>
+  <view class="card" wx:for="{{visible}}" wx:key="id" data-id="{{item.id}}" bindtap="detail">
+    <view class="row"><text class="chip">{{item.categoryLabel}}</text><text class="link">{{item.stateLabel}} ›</text></view>
+    <view class="headline activity-title">{{item.title}}</view>
+    <view class="detail">{{item.timeLabel}}</view>
+    <view class="detail">{{item.address}}</view>
+    <view class="detail">报名 {{item.enrolledCount}} / {{item.quota}}</view>
+  </view>
+</view>
