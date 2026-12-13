@@ -1,5 +1,8 @@
 # 创全志愿服务（chuangquan）
 
+[![ci](https://github.com/Reuben-Hyacine/chuangquan/actions/workflows/ci.yml/badge.svg)](https://github.com/Reuben-Hyacine/chuangquan/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/license-MIT-17634e.svg)](LICENSE)
+
 面向街道 / 社区的志愿服务小程序：**居民上报 → 街道审核 → 志愿者活动报名 → 围栏打卡 → 志愿时长与积分 → 积分兑换核销**，一条闭环全部打通，附带一个可以直接用的管理后台。
 
 - 小程序端：微信原生小程序 + TypeScript（9 个页面）
@@ -200,7 +203,7 @@ wx.setStorageSync('chuangquan.devBaseUrl', 'http://192.168.x.x:8080')
 
 ## 参与贡献
 
-欢迎 issue / PR，请先读 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私下反馈，不要在 issue 里贴身份证、手机号或密钥。
+欢迎 issue / PR，请先读 [CONTRIBUTING.md](CONTRIBUTING.md)；加协作者、保护 main、国内网络克隆、发版流程见 [docs/开源协作.md](docs/开源协作.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私下反馈，不要在 issue 里贴身份证、手机号或密钥。
 
 ## License
 
