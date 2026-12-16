@@ -1,6 +1,6 @@
 import { api, mediaUrl, upload, useMember, activeMember } from '../../shared/api'
 import { errorText, toast, volunteerStates, verifyStates, verifyMethods } from '../../shared/presentation'
-import { Volunteer, VolunteerMembers } from '../../shared/types'
+import { Volunteer, VolunteerMembers, Me } from '../../shared/types'
 import { config } from '../../config'
 
 type MemberView = Volunteer & {
@@ -29,6 +29,7 @@ Page({
     idCard: '',
     loading: true,
     busy: false,
+    demoVerify: config.mode === 'dev',
     error: '',
   },
   onShow() { this.load() },
@@ -37,6 +38,7 @@ Page({
     this.setData({ loading: true, error: '' })
     try {
       const payload = await api<VolunteerMembers>('/volunteers')
+      const me = config.mode === 'dev' ? null : await api<Me>('/me').catch(() => null)
       const members: MemberView[] = []
       for (const item of payload.members) {
         const verified = item.verifyStatus === 'VERIFIED'
@@ -63,6 +65,7 @@ Page({
         idCard: '',
         adding: false,
         editing: false,
+        demoVerify: config.mode === 'dev' || me?.phoneBindingMode === 'DEMO',
       })
     } catch (error) { this.setData({ error: errorText(error) }) }
     finally { this.setData({ loading: false }) }
@@ -146,7 +149,7 @@ Page({
   async startVerify() {
     const volunteer = this.data.volunteer
     if (!volunteer || this.data.busy) return
-    const method = config.mode === 'dev' ? 'DEMO' : 'FACE'
+    const method = this.data.demoVerify ? 'DEMO' : 'FACE'
     this.setData({ busy: true, error: '' })
     try {
       await api(`/volunteers/${volunteer.id}/verify`, 'POST', { method })

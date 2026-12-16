@@ -141,6 +141,11 @@ class CommunityService {
         return activeMember(userId, member);
     }
 
+    /** 本地开发或体验版：不走真实人脸核身，登记时直接标记为演示实名。 */
+    private boolean demoVerify() {
+        return "local".equals(authMode) || auth.trialMode();
+    }
+
     Map<String, Object> addVolunteer(long userId, Input input) {
         String name = input.text("realName", 80, "姓名");
         String community = input.text("community", 100, "所属社区");
@@ -159,8 +164,8 @@ class CommunityService {
                                        id_card_hash,birth_date,gender,verify_status,verify_method,verified_at,created_at)
                 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                 """, userId, name, community, "PENDING", relation, auth.seal(real.idCard()), RealName.mask(real.idCard()),
-                hash, real.birthDate(), real.gender(), "local".equals(authMode) ? "VERIFIED" : "UNVERIFIED",
-                "local".equals(authMode) ? "DEMO" : null, "local".equals(authMode) ? Db.now() : null, Db.now());
+                hash, real.birthDate(), real.gender(), demoVerify() ? "VERIFIED" : "UNVERIFIED",
+                demoVerify() ? "DEMO" : null, demoVerify() ? Db.now() : null, Db.now());
         return view(db.require(MEMBER_SELECT + " WHERE v.id=?", id));
     }
 
@@ -212,7 +217,11 @@ class CommunityService {
     Map<String, Object> reviewVolunteer(long adminId, long id, boolean approve, Input input) {
         var row = db.require("SELECT user_id,status,real_name,verify_status FROM volunteer WHERE id=? FOR UPDATE", id);
         if (approve && !"VERIFIED".equals(row.get("verify_status"))) {
-            throw new ApiException(409, "该成员尚未完成实名核身，暂不能通过审核");
+            if (demoVerify()) {
+                db.update("UPDATE volunteer SET verify_status='VERIFIED',verify_method='DEMO',verified_at=? WHERE id=?", Db.now(), id);
+            } else {
+                throw new ApiException(409, "该成员尚未完成实名核身，暂不能通过审核");
+            }
         }
         long userId = Db.number(row, "userId");
         String current = (String) row.get("status");
@@ -245,7 +254,7 @@ class CommunityService {
         String method = input.text("method", 20, "核身方式");
         switch (method) {
             case "DEMO" -> {
-                if (!"local".equals(authMode) && !auth.trialMode()) {
+                if (!demoVerify()) {
                     throw new ApiException(403, "仅体验版支持演示实名，正式环境请走人脸核身");
                 }
             }

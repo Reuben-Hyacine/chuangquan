@@ -55,11 +55,12 @@ class DemoData implements ApplicationRunner {
         db.update("""
                 INSERT INTO activity (title,type,description,start_at,end_at,address,lat,lng,radius_m,quota,status) VALUES (?,?,?,?,?,?,?,?,?,?,?)
                 """, "社区环境巡查（演示）", "ENVIRONMENT", "观察沿路公共卫生情况，记录发现的问题。", now.minusDays(1), now.plusDays(30),
-                "社区服务站（上海演示点）", 31.2304, 121.4737, 500, 25, "PUBLISHED");
+                // 演示数据用大半径（50 km），真实活动由街道按实际点位半径创建
+                "社区服务站（上海演示点）", 31.2304, 121.4737, 50000, 25, "PUBLISHED");
         db.update("""
                 INSERT INTO activity (title,type,description,start_at,end_at,address,lat,lng,radius_m,quota,status) VALUES (?,?,?,?,?,?,?,?,?,?,?)
                 """, "文明停车巡查（演示）", "PARKING", "检查街面停车秩序，记录乱停车点位。", now.plusDays(1), now.plusDays(15),
-                "社区服务站（上海演示点）", 31.2304, 121.4737, 500, 20, "PUBLISHED");
+                "社区服务站（上海演示点）", 31.2304, 121.4737, 50000, 20, "PUBLISHED");
         db.update("""
                 INSERT INTO report (user_id,source,type,description,file_ids,lat,lng,address,status,result,created_at)
                 VALUES (?,?,?,?,?,?,?,?,?,?,?)

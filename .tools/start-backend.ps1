@@ -74,12 +74,14 @@ Write-Host ''
 # 通过 cmd 合并 stdout/stderr，避免 PowerShell 把日志里的 stderr 当成异常中断进程
 function Start-Jar {
     $exe = Join-Path $javaHome 'bin\java.exe'
-    & cmd /c "`"$exe`" -jar `"$jar`" 2>&1" | Tee-Object -FilePath $log
+    Push-Location $backend
+    try { & cmd /c "`"$exe`" -jar `"$jar`" 2>&1" | Tee-Object -FilePath $log } finally { Pop-Location }
 }
 
 function Start-Maven {
     if (-not (Test-Path $maven)) { Fail "找不到 Maven：$maven" }
-    & cmd /c "`"$maven`" -B spring-boot:run 2>&1" | Tee-Object -FilePath $log
+    Push-Location $backend
+    try { & cmd /c "`"$maven`" -B spring-boot:run 2>&1" | Tee-Object -FilePath $log } finally { Pop-Location }
 }
 
 $useJar = Test-Path $jar
