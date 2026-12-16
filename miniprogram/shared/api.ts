@@ -18,15 +18,16 @@ class ApiFailure extends Error {
   }
 }
 
+/**
+ * 本地开发身份：始终用同一个账号（居民 → 志愿者登记 → 审核通过后角色自动升级为志愿者）。
+ * 不再提供“居民 / 志愿者”两个互不相通的体验账号切换，避免已通过审核的登记在另一边“查无此人”。
+ */
 export function persona(): Persona {
-  return wx.getStorageSync(personaKey) === 'volunteer' ? 'volunteer' : 'resident'
+  return 'resident'
 }
 
-export function usePersona(value: Persona) {
-  if (config.mode === 'dev' && value !== persona()) {
-    wx.setStorageSync(personaKey, value)
-    login = undefined
-  }
+export function usePersona(_value: Persona) {
+  // 保留导出兼容旧引用；身份由后端角色决定，不再切换账号。
 }
 
 /** 当前选中的家庭成员（志愿者成员 id）；未选择时后端按“本人优先”兜底。 */
@@ -77,6 +78,8 @@ function send<T>(path: string, method: HttpMethod = 'GET', data?: object, key?: 
       wx.cloud.callContainer({ ...options, config: { env: config.cloudEnvId }, path: prefix + path })
     } else {
       header['X-Dev-User'] = persona()
+      header['X-Pinggy-No-Screen'] = 'true'
+      header['Bypass-Tunnel-Reminder'] = 'true'
       wx.request({ ...options, url: config.devBaseUrl + prefix + path })
     }
   })
@@ -148,7 +151,7 @@ export async function upload(filePath: string): Promise<string> {
       url: config.devBaseUrl + prefix + '/media/upload',
       filePath: prepared,
       name: 'file',
-      header: { 'X-Dev-User': persona() },
+      header: { 'X-Dev-User': persona(), 'X-Pinggy-No-Screen': 'true', 'Bypass-Tunnel-Reminder': 'true' },
       success(response) {
         try { resolve(unpack<StoredUpload>(response).fileId) } catch (error) { reject(error) }
       },

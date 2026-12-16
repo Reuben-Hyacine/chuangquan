@@ -34,11 +34,4 @@
       <view class="detail">{{item.dateLabel}}<text wx:if="{{item.type === 'OUT'}}"> · 服务 {{item.minutes || 0}} 分钟</text></view>
     </view>
   </view>
-  <view class="section card" wx:if="{{dev}}">
-    <view class="section-title">本地体验身份</view>
-    <view class="tabs persona-tabs">
-      <view class="tab {{persona === 'resident' ? 'tab-active' : ''}}" bindtap="select" data-persona="resident">居民</view>
-      <view class="tab {{persona === 'volunteer' ? 'tab-active' : ''}}" bindtap="select" data-persona="volunteer">志愿者</view>
-    </view>
-  </view>
 </view>

@@ -1,14 +1,11 @@
-import { config } from '../../config'
-import { api, mediaUrl, persona, usePersona } from '../../shared/api'
+import { api, mediaUrl } from '../../shared/api'
 import { errorText, showDate, volunteerStates } from '../../shared/presentation'
-import { CheckIns, Me, Persona, Volunteer, VolunteerMembers } from '../../shared/types'
+import { CheckIns, Me, Volunteer, VolunteerMembers } from '../../shared/types'
 
 type RecordView = CheckIns['records'][number] & { typeLabel: string; dateLabel: string }
 
 Page({
   data: {
-    dev: config.mode === 'dev',
-    persona: 'resident' as Persona,
     me: null as Me | null,
     volunteer: null as Volunteer | null,
     member: null as (Volunteer & { avatarUrl?: string; initial?: string }) | null,
@@ -22,7 +19,7 @@ Page({
   onShow() { this.load() },
   onPullDownRefresh() { this.load().finally(() => wx.stopPullDownRefresh()) },
   async load() {
-    this.setData({ loading: true, error: '', persona: persona() })
+    this.setData({ loading: true, error: '' })
     try {
       const [me, roster, volunteer, checkins] = await Promise.all([
         api<Me>('/me'), api<VolunteerMembers>('/volunteers').catch(() => null),
@@ -46,15 +43,6 @@ Page({
       }
     } catch (error) { this.setData({ error: errorText(error) }) }
     finally { this.setData({ loading: false }) }
-  },
-  select(event: MiniEvent<{ persona: Persona }>) {
-    if (this.data.dev && !this.data.loading) {
-      const next = event.currentTarget.dataset.persona
-      if (next === this.data.persona) return
-      usePersona(next)
-      this.setData({ me: null, volunteer: null, volunteerLabel: '', records: [], totalMinutes: 0 })
-      this.load()
-    }
   },
   apply() { wx.navigateTo({ url: '/pages/volunteer/index' }) },
   reports() { wx.navigateTo({ url: '/pages/reports/index' }) },
