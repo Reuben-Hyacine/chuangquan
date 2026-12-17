@@ -34,4 +34,13 @@
       <view class="detail">{{item.dateLabel}}<text wx:if="{{item.type === 'OUT'}}"> · 服务 {{item.minutes || 0}} 分钟</text></view>
     </view>
   </view>
+  <view class="section card" wx:if="{{dev}}">
+    <view class="section-title">本地体验账号</view>
+    <view class="tabs persona-tabs">
+      <view class="tab {{persona === 'resident' ? 'tab-active' : ''}}" bindtap="select" data-persona="resident">我的账号</view>
+      <view class="tab {{persona === 'fresh' ? 'tab-active' : ''}}" bindtap="select" data-persona="fresh">全新居民</view>
+      <view class="tab {{persona === 'volunteer' ? 'tab-active' : ''}}" bindtap="select" data-persona="volunteer">演示志愿者</view>
+    </view>
+    <view class="detail">仅本地调试：「我的账号」就是当前手机账号；「全新居民」是还没登记志愿者的居民视角；「演示志愿者」是陈小禾预置账号。</view>
+  </view>
 </view>

@@ -72,8 +72,8 @@ public class AuthService {
             if (user == null || user.isBlank()) {
                 user = "resident";
             }
-            if (!Set.of("resident", "volunteer").contains(user)) {
-                throw new ApiException(401, "请选择居民或志愿者演示身份");
+            if (!Set.of("resident", "volunteer", "fresh").contains(user)) {
+                throw new ApiException(401, "请选择本地体验账号");
             }
             identity = "demo:" + user;
         } else {

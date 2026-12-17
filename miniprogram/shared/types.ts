@@ -1,5 +1,5 @@
 export type Id = string | number
-export type Persona = 'resident' | 'volunteer'
+export type Persona = 'resident' | 'fresh' | 'volunteer'
 export type Category = 'ENVIRONMENT' | 'PARKING' | 'SAFETY' | 'OTHER'
 export type CheckType = 'IN' | 'OUT'
 
